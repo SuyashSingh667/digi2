@@ -1614,8 +1614,14 @@ html, body {
 
 /* ==================== MY PROFILE VIEW ==================== */
 .profile-view {
-  padding-bottom: 32px;
+  padding-bottom: calc(20px + env(safe-area-inset-bottom));
   background: #FFFFFF;
+}
+
+.profile-view.active {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
 
 .profile-hero {
@@ -1682,11 +1688,11 @@ html, body {
 
 .profile-identity {
   text-align: center;
-  padding: 12px 18px 18px;
+  padding: 12px 18px 28px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .profile-name {
@@ -1698,18 +1704,18 @@ html, body {
 .profile-verified-pill {
   background: #34A853;
   color: #FFFFFF;
-  border-radius: 16px;
-  padding: 4px 12px;
-  font-size: 12px;
+  border-radius: 14px;
+  padding: 2.5px 9px;
+  font-size: 10.5px;
   font-weight: 500;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
 }
 
 .profile-verified-pill svg {
-  width: 13px;
-  height: 13px;
+  width: 11px;
+  height: 11px;
 }
 
 .vcard-btn {
@@ -1803,7 +1809,8 @@ html, body {
 }
 
 .profile-quick-links {
-  padding: 20px 18px 12px;
+  margin-top: auto;
+  padding: 28px 18px 12px;
 }
 
 .quick-links-title {
