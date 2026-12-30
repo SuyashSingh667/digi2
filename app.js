@@ -94,4 +94,10 @@
       promoDots.forEach((dot, i) => dot.classList.toggle('active', i === idx));
     });
   }
+  // Register service worker for PWA install / offline support
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    });
+  }
 })();
