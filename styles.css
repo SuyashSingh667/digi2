@@ -919,25 +919,28 @@ html, body {
 /* ==================== AADHAAR DETAIL VIEW ==================== */
 .aadhaar-topbar {
   background: #FFFFFF;
-  padding: calc(8px + env(safe-area-inset-top)) 14px 8px;
+  padding: calc(6px + env(safe-area-inset-top)) 16px 8px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid #F3F4F6;
+  border-bottom: 1px solid #F1F2F6;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+  position: relative;
+  z-index: 2;
 }
 
 .aadhaar-topbar-left {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
 }
 
 .back-btn {
   background: none;
   border: none;
-  width: 40px;
-  height: 40px;
-  margin-left: -8px;
+  width: 36px;
+  height: 36px;
+  margin-left: -6px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -950,21 +953,22 @@ html, body {
 }
 
 .aadhaar-topbar-title {
-  font-size: 18px;
+  font-size: 16.5px;
   font-weight: 600;
-  color: #111827;
+  color: #1F2937;
+  letter-spacing: -0.1px;
 }
 
 .aadhaar-topbar-avatar {
-  width: 34px;
-  height: 34px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   object-fit: cover;
-  border: 2px solid #4ADE80;
+  border: 2px solid #22C55E;
 }
 
 .aadhaar-page-body {
-  padding: 12px 12px;
+  padding: 10px 12px;
 }
 
 .aadhaar-card-sheet {
