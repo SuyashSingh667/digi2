@@ -1,4 +1,4 @@
-const CACHE_NAME = 'digilocker-pwa-v12';
+const CACHE_NAME = 'digilocker-pwa-v13';
 const ASSETS = [
   '/',
   '/index.html',
@@ -56,11 +56,30 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
-// Cache-first / stale-while-revalidate for instant startup
+// Network-first (fast timeout) for HTML/JS/CSS so updates apply immediately; cache-first for images
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
+
+  const isCode = url.pathname === '/' || /\.(html|js|css)$/i.test(url.pathname);
+
+  if (isCode) {
+    event.respondWith(
+      caches.open(CACHE_NAME).then((cache) =>
+        Promise.race([
+          fetch(event.request).then((res) => {
+            if (res && res.status === 200) cache.put(event.request, res.clone());
+            return res;
+          }),
+          new Promise((resolve) =>
+            setTimeout(() => cache.match(event.request).then((c) => c && resolve(c)), 800)
+          ),
+        ]).catch(() => cache.match(event.request))
+      )
+    );
+    return;
+  }
 
   event.respondWith(
     caches.open(CACHE_NAME).then((cache) =>
