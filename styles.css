@@ -1218,7 +1218,7 @@ html, body {
 }
 
 .share-invite-row {
-  margin-top: 22px;
+  margin-top: 30px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1228,8 +1228,8 @@ html, body {
 
 .share-invite-link {
   font-size: 13.5px;
-  color: var(--purple-primary);
-  font-weight: 500;
+  color: #2E4BC6;
+  font-weight: 400;
 }
 
 .share-invite-icon {
