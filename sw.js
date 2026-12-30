@@ -1,4 +1,4 @@
-const CACHE_NAME = 'digilocker-pwa-v1';
+const CACHE_NAME = 'digilocker-pwa-v2';
 const ASSETS = [
   '/',
   '/index.html',
@@ -7,6 +7,37 @@ const ASSETS = [
   '/manifest.json',
   '/assets/app-icon-192.png',
   '/assets/app-icon-512.png',
+  '/assets/header-brand.jpg',
+  '/assets/avatar.jpg',
+  '/assets/aadhaar-logo.jpg',
+  '/assets/emblem-white.jpg',
+  '/assets/wallet-banner.jpg',
+  '/assets/umang-banner.jpg',
+  '/assets/icon-auth.png',
+  '/assets/icon-drive.png',
+  '/assets/icon-vc.png',
+  '/assets/emblem-tile.png',
+  '/assets/icon-nominee.png',
+  '/assets/icon-consent.png',
+  '/assets/icon-activity.png',
+  '/assets/icon-scanqr.png',
+  '/assets/icon-umang.png',
+  '/assets/icon-abha.png',
+  '/assets/need-itd.png',
+  '/assets/need-epfo.png',
+  '/assets/need-morth.png',
+  '/assets/need-cbse.png',
+  '/assets/uk_jal.jpg',
+  '/assets/pop_pan.jpg',
+  '/assets/pop_uan.jpg',
+  '/assets/new-added-deg.jpg',
+  '/assets/state-andaman.jpg',
+  '/assets/state-arunachal.jpg',
+  '/assets/state-bihar.jpg',
+  '/assets/state-chhattisgarh.jpg',
+  '/assets/apaar.jpg',
+  '/assets/cisce.jpg',
+  '/assets/bennett.jpg',
 ];
 
 self.addEventListener('install', (event) => {
@@ -25,8 +56,26 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
+// Cache-first / stale-while-revalidate for instant startup
 self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
+  const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin) return;
+
   event.respondWith(
-    fetch(event.request).catch(() => caches.match(event.request))
+    caches.open(CACHE_NAME).then((cache) =>
+      cache.match(event.request).then((cached) => {
+        const networkFetch = fetch(event.request)
+          .then((res) => {
+            if (res && res.status === 200) {
+              cache.put(event.request, res.clone());
+            }
+            return res;
+          })
+          .catch(() => cached);
+
+        return cached || networkFetch;
+      })
+    )
   );
 });
