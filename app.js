@@ -219,6 +219,11 @@
     uploadedImg.addEventListener('click', () => fileInput.click());
   }
 
+  const barUploadBtn = document.getElementById('aadhaar-bar-upload-btn');
+  if (barUploadBtn && fileInput) {
+    barUploadBtn.addEventListener('click', () => fileInput.click());
+  }
+
   if (fileInput) {
     fileInput.addEventListener('change', () => {
       const file = fileInput.files && fileInput.files[0];
