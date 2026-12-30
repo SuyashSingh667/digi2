@@ -9,6 +9,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="DigiLocker" />
   <link rel="apple-touch-icon" href="/assets/app-icon-192.png" />
+  <link rel="apple-touch-startup-image" href="/assets/splash.png" />
   <link rel="manifest" href="/manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,6 +17,9 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <div id="splash-screen" class="splash-screen" aria-hidden="true">
+    <img src="assets/splash.png" alt="DigiLocker" />
+  </div>
   <div class="app-shell">
     <!-- ==================== VIEW: HOME ==================== -->
     <main id="view-home" class="view active" aria-label="Home">

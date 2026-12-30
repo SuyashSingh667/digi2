@@ -1,4 +1,4 @@
-const CACHE_NAME = 'digilocker-pwa-v17';
+const CACHE_NAME = 'digilocker-pwa-v18';
 const ASSETS = [
   '/',
   '/index.html',
@@ -7,6 +7,7 @@ const ASSETS = [
   '/manifest.json',
   '/assets/app-icon-192.png',
   '/assets/app-icon-512.png',
+  '/assets/splash.png',
   '/assets/header-brand.jpg',
   '/assets/avatar.jpg',
   '/assets/aadhaar-logo.jpg',
