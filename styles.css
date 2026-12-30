@@ -1672,14 +1672,14 @@ html, body {
 .profile-avatar-wrap {
   display: flex;
   justify-content: center;
-  margin-top: -78px;
+  margin-top: -86px;
   position: relative;
   z-index: 3;
 }
 
 .profile-big-avatar {
-  width: 126px;
-  height: 126px;
+  width: 142px;
+  height: 142px;
   border-radius: 50%;
   object-fit: cover;
   border: 5px solid #FFFFFF;
@@ -1688,7 +1688,7 @@ html, body {
 
 .profile-identity {
   text-align: center;
-  padding: 12px 18px 28px;
+  padding: 12px 18px 34px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1809,8 +1809,8 @@ html, body {
 }
 
 .profile-quick-links {
-  margin-top: auto;
-  padding: 28px 18px 12px;
+  margin-top: 16px;
+  padding: 12px 18px 18px;
 }
 
 .quick-links-title {
