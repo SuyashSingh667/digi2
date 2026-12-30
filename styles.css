@@ -939,7 +939,7 @@ html, body {
 /* ==================== AADHAAR DETAIL VIEW ==================== */
 .aadhaar-topbar {
   background: #FFFFFF;
-  padding: calc(6px + env(safe-area-inset-top)) 16px 8px;
+  padding: calc(10px + env(safe-area-inset-top)) 16px 8px;
   display: flex;
   align-items: center;
   justify-content: space-between;

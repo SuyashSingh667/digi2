@@ -35,8 +35,14 @@
 
     currentView = name;
 
+    const isPurpleTop = PURPLE_HEADER_VIEWS.has(name);
+    const topColor = isPurpleTop ? '#4123d0' : '#FFFFFF';
     if (themeMeta) {
-      themeMeta.setAttribute('content', PURPLE_HEADER_VIEWS.has(name) ? '#4123d0' : '#FFFFFF');
+      themeMeta.setAttribute('content', topColor);
+    }
+    if (window.innerWidth < 480) {
+      document.documentElement.style.backgroundColor = topColor;
+      document.body.style.backgroundColor = topColor;
     }
 
     Object.entries(views).forEach(([key, el]) => {
