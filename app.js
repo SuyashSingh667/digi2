@@ -7,6 +7,7 @@
     aadhaar: document.getElementById('view-aadhaar'),
     profile: document.getElementById('view-profile'),
     account: document.getElementById('view-account'),
+    vcard: document.getElementById('view-vcard'),
   };
 
   const bottomNav = document.getElementById('main-bottom-nav');
@@ -106,6 +107,13 @@
     el.addEventListener('click', () => showView('account'));
   });
   document.getElementById('account-back-btn').addEventListener('click', goBack);
+
+  // Open Share Code (vCard) from My Profile
+  const openVcardBtn = document.getElementById('open-vcard-btn');
+  if (openVcardBtn) {
+    openVcardBtn.addEventListener('click', () => showView('vcard'));
+  }
+  document.getElementById('vcard-back-btn').addEventListener('click', goBack);
 
   // Profile details & avatar persistence
   const PROFILE_KEY = 'digilocker_profile_data';
