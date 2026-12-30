@@ -65,7 +65,7 @@ html, body {
 .hero-header {
   background: linear-gradient(180deg, #4123d0 0%, #4123d0 65%, #4424d4 100%);
   color: #FFFFFF;
-  padding: calc(14px + env(safe-area-inset-top)) 18px 40px;
+  padding: calc(20px + env(safe-area-inset-top)) 18px 40px;
   position: relative;
   overflow: hidden;
 }

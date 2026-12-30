@@ -19,6 +19,8 @@
   let toastTimer = null;
 
   const TAB_VIEWS = new Set(['home', 'search', 'issued', 'menu']);
+  const PURPLE_HEADER_VIEWS = new Set(['home', 'search', 'issued', 'profile']);
+  const themeMeta = document.getElementById('theme-color-meta');
 
   function showView(name, { isBack = false } = {}) {
     if (!views[name] || name === currentView) return;
@@ -32,6 +34,10 @@
     }
 
     currentView = name;
+
+    if (themeMeta) {
+      themeMeta.setAttribute('content', PURPLE_HEADER_VIEWS.has(name) ? '#4123d0' : '#FFFFFF');
+    }
 
     Object.entries(views).forEach(([key, el]) => {
       el.classList.toggle('active', key === name);
