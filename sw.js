@@ -1,4 +1,4 @@
-const CACHE_NAME = 'digilocker-pwa-v3';
+const CACHE_NAME = 'digilocker-pwa-v4';
 const ASSETS = [
   '/',
   '/index.html',
