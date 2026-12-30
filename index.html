@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>DigiLocker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== VIEW: HOME ==================== -->
+    <main id="view-home" class="view active" aria-label="Home">
+      <header class="hero-header home-hero">
+        <div class="brand-bar">
+          <img src="assets/header-brand.jpg" alt="DigiLocker" class="header-brand-img" />
+        </div>
+
+        <div class="welcome-row">
+          <h1 class="welcome-title">Welcome, Suyash Singh</h1>
+          <img src="assets/avatar.jpg" alt="Suyash Singh" class="header-avatar" />
+        </div>
+
+        <p class="hero-subtitle">
+          DigiLocker 'Issued Documents' are at par with<br />original documents as per IT ACT, 2000
+        </p>
+
+        <div class="issued-header-row">
+          <span class="issued-section-label">Issued Document</span>
+          <button type="button" class="see-all-btn" data-nav="issued">See All</button>
+        </div>
+
+        <svg class="hero-wave-svg" viewBox="0 0 430 120" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0,108 Q210,122 430,10 L430,120 L0,120 Z" fill="#ffffff" />
+        </svg>
+      </header>
+
+      <!-- Issued Document Horizontal Carousel -->
+      <section class="home-carousel-wrap">
+        <div class="horizontal-scroll issued-cards-scroll">
+          <article class="issued-mini-card clickable" data-open-aadhaar>
+            <div class="issued-mini-top">
+              <div class="aadhaar-logo-mark">
+                <img src="assets/aadhaar-logo.jpg" alt="Aadhaar" class="blend-multiply" />
+              </div>
+              <div class="issued-mini-info">
+                <div class="issued-mini-title">Aadhaar Card</div>
+                <div class="issued-mini-num">xxxxxxxx9053</div>
+              </div>
+            </div>
+            <div class="issued-mini-issuer">Unique Identification Authority of India<br />(UIDAI)</div>
+            <img src="assets/aadhaar-logo.jpg" alt="" class="aadhaar-watermark" aria-hidden="true" />
+          </article>
+
+          <article class="issued-mini-card dl-card clickable" data-toast="Driving License">
+            <div class="issued-mini-top dl-top">
+              <img src="assets/emblem-white.jpg" alt="Government of India" class="dl-emblem" />
+              <div class="issued-mini-info">
+                <div class="issued-mini-title">Driving License</div>
+              </div>
+            </div>
+            <div class="dl-issuer">Ministry of Road Transport and Highways</div>
+            <button type="button" class="dl-get-now">Get Now</button>
+            <img src="assets/emblem-white.jpg" alt="" class="dl-watermark" aria-hidden="true" />
+          </article>
+        </div>
+      </section>
+
+      <!-- Credentials Wallet / UMANG Carousel -->
+      <section class="section-pad">
+        <div class="horizontal-scroll promo-carousel" id="promo-carousel">
+          <div class="promo-slide" data-toast="Credentials Wallet">
+            <img src="assets/wallet-banner.jpg" alt="Your Credentials Wallet - All Your Identity cards in one place" />
+          </div>
+          <div class="promo-slide" data-toast="Access UMANG in DigiLocker">
+            <img src="assets/umang-banner.jpg" alt="Access UMANG in DigiLocker - Your one-stop destination for all Government services." />
+          </div>
+        </div>
+        <div class="wallet-dots" id="promo-dots">
+          <span class="dot active"></span>
+          <span class="dot"></span>
+        </div>
+      </section>
+
+      <div class="section-divider"></div>
+
+      <!-- DigiLocker Utility -->
+      <section class="section-pad">
+        <h2 class="section-heading">DigiLocker Utility</h2>
+        <div class="utility-grid">
+          <button type="button" class="utility-card" data-toast="Authenticator">
+            <div class="utility-icon">
+              <img src="assets/icon-auth.png" alt="Authenticator" />
+            </div>
+            <span class="utility-label">Authenticator</span>
+          </button>
+
+          <button type="button" class="utility-card" data-toast="Drive">
+            <div class="utility-icon">
+              <img src="assets/icon-drive.png" alt="Drive" />
+            </div>
+            <span class="utility-label">Drive</span>
+          </button>
+
+          <button type="button" class="utility-card" data-toast="Verifiable Credential">
+            <div class="utility-icon">
+              <img src="assets/icon-vc.png" alt="Verifiable Credential" />
+            </div>
+            <span class="utility-label">Verifiable<br />Credential</span>
+          </button>
+
+          <button type="button" class="utility-card" data-toast="Govt. Employee">
+            <div class="utility-icon">
+              <img src="assets/emblem-tile.png" alt="Govt. Employee" />
+            </div>
+            <span class="utility-label">Govt.<br />Employee</span>
+          </button>
+
+          <button type="button" class="utility-card" data-toast="Nominee">
+            <div class="utility-icon">
+              <img src="assets/icon-nominee.png" alt="Nominee" />
+            </div>
+            <span class="utility-label">Nominee</span>
+          </button>
+
+          <button type="button" class="utility-card" data-toast="My Consent">
+            <div class="utility-icon">
+              <img src="assets/icon-consent.png" alt="My Consent" />
+            </div>
+            <span class="utility-label">My Consent</span>
+          </button>
+
+          <button type="button" class="utility-card" data-toast="My Activity">
+            <div class="utility-icon">
+              <img src="assets/icon-activity.png" alt="My Activity" />
+            </div>
+            <span class="utility-label">My Activity</span>
+          </button>
+
+          <button type="button" class="utility-card" data-toast="Scan QR">
+            <div class="utility-icon">
+              <img src="assets/icon-scanqr.png" alt="Scan QR" />
+            </div>
+            <span class="utility-label">Scan QR</span>
+          </button>
+
+          <button type="button" class="utility-card" data-toast="UMANG">
+            <div class="utility-icon">
+              <img src="assets/icon-umang.png" alt="UMANG" />
+            </div>
+            <span class="utility-label">UMANG</span>
+          </button>
+
+          <button type="button" class="utility-card" data-toast="ABHA">
+            <div class="utility-icon">
+              <img src="assets/icon-abha.png" alt="ABHA" />
+            </div>
+            <span class="utility-label">ABHA</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Document you might need -->
+      <section class="section-pad">
+        <h2 class="section-heading">Document you might need</h2>
+        <div class="horizontal-scroll might-need-scroll">
+          <div class="might-need-item" data-toast="Income Tax Department">
+            <div class="might-need-circle">
+              <img src="assets/need-itd.jpg" alt="Income Tax Department" />
+            </div>
+            <div class="might-need-label">Income Tax<br />Department</div>
+          </div>
+
+          <div class="might-need-item" data-toast="Employees Provident Fund">
+            <div class="might-need-circle">
+              <img src="assets/need-epfo.jpg" alt="Employees Provident Fund" />
+            </div>
+            <div class="might-need-label">Employees<br />Provident Fund</div>
+          </div>
+
+          <div class="might-need-item" data-toast="Ministry of Road Transport and Highways">
+            <div class="might-need-circle">
+              <img src="assets/need-morth.jpg" alt="Ministry of Road Transport and" />
+            </div>
+            <div class="might-need-label">Ministry of Road<br />Transport and</div>
+          </div>
+
+          <div class="might-need-item" data-toast="Central Board of Secondary Education">
+            <div class="might-need-circle">
+              <img src="assets/need-cbse.jpg" alt="Central Board Secondary" />
+            </div>
+            <div class="might-need-label">Central Board<br />Secondary</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- New in DigiLocker -->
+      <section class="section-pad last-section">
+        <h2 class="section-heading">New in DigiLocker</h2>
+        <div class="new-banner-card" data-toast="Water Bill or Connection - Uttarakhand Jal Sansthan">
+          <div class="new-banner-circle">
+            <img src="assets/uk_jal.jpg" alt="Uttarakhand Jal Sansthan" />
+          </div>
+          <div class="new-banner-text">
+            <div class="new-banner-title">Water Bill or Connection</div>
+            <div class="new-banner-sub">Uttarakhand Jal Sansthan</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== VIEW: SEARCH ==================== -->
+    <main id="view-search" class="view" aria-label="Search">
+      <header class="hero-header search-hero">
+        <div class="brand-bar">
+          <img src="assets/header-brand.jpg" alt="DigiLocker" class="header-brand-img" />
+        </div>
+
+        <h1 class="search-headline">
+          DigiLocker provides access to more than 5 Billion authentic documents
+        </h1>
+
+        <div class="header-watermark" aria-hidden="true">
+          <svg viewBox="0 0 120 120" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="5">
+            <rect x="22" y="12" width="76" height="92" rx="10"/>
+            <line x1="38" y1="34" x2="82" y2="34"/>
+            <line x1="38" y1="50" x2="82" y2="50"/>
+            <line x1="38" y1="66" x2="68" y2="66"/>
+          </svg>
+        </div>
+
+        <svg class="hero-wave-svg hero-wave-sm" viewBox="0 0 430 80" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0,74 Q220,76 430,8 L430,80 L0,80 Z" fill="#ffffff" />
+        </svg>
+      </header>
+
+      <div class="search-bar-wrap">
+        <div class="search-input-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+          </svg>
+          <input id="doc-search-input" type="search" placeholder="Search for documents" aria-label="Search for documents" />
+        </div>
+      </div>
+
+      <!-- Trending Chips -->
+      <div class="horizontal-scroll chips-scroll">
+        <button type="button" class="trend-chip" data-toast="PAN Verification Record">
+          <svg viewBox="0 0 20 20" fill="none" stroke="#4B5563" stroke-width="1.6"><path d="M3 14l5-5 3.5 3.5L17 6M13 6h4v4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          PAN Verification Record
+        </button>
+        <button type="button" class="trend-chip" data-toast="UAN Card">
+          <svg viewBox="0 0 20 20" fill="none" stroke="#4B5563" stroke-width="1.6"><path d="M3 14l5-5 3.5 3.5L17 6M13 6h4v4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          UAN Card
+        </button>
+        <button type="button" class="trend-chip" data-open-aadhaar>
+          <svg viewBox="0 0 20 20" fill="none" stroke="#4B5563" stroke-width="1.6"><path d="M3 14l5-5 3.5 3.5L17 6M13 6h4v4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Aadhaar Card
+        </button>
+      </div>
+
+      <!-- Most Popular Documents -->
+      <section class="section-pad">
+        <h2 class="section-heading">Most Popular Documents</h2>
+        <div class="horizontal-scroll popular-scroll">
+          <div class="popular-img-card" data-toast="PAN Verification Record">
+            <img src="assets/pop_pan.jpg" alt="PAN Verification Record" />
+          </div>
+          <div class="popular-img-card" data-toast="UAN Card">
+            <img src="assets/pop_uan.jpg" alt="UAN Card" />
+          </div>
+          <div class="popular-img-card aadhaar-popular-peek" data-open-aadhaar>
+            <div class="aadhaar-peek-inner">AADHAAR</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- New Added Documents -->
+      <section class="section-pad">
+        <h2 class="section-heading">New Added Documents</h2>
+        <div class="horizontal-scroll new-added-scroll">
+          <div class="new-added-card" data-toast="Degree/ Diploma Marksheet">
+            <div class="new-added-icon">
+              <img src="assets/new-added-deg.jpg" alt="Degree/ Diploma Marksheet" />
+            </div>
+            <div class="new-added-text">
+              <div class="new-added-title">Degree/ Diploma Marksheet</div>
+              <div class="new-added-sub">Narayana Engineering College, Nellore</div>
+            </div>
+          </div>
+
+          <div class="new-added-card peek-card" data-toast="Tax Receipt">
+            <div class="new-added-icon">
+              <svg viewBox="0 0 44 44" fill="none">
+                <path d="M10 6h24v32l-4-3-4 3-4-3-4 3-4-3-4 3V6z" stroke="#0B61A4" stroke-width="2" fill="#E6F2FA"/>
+                <text x="22" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#0B61A4">₹</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- States -->
+      <section class="section-pad last-section">
+        <h2 class="section-heading">States</h2>
+        <div class="horizontal-scroll states-scroll">
+          <div class="state-item" data-toast="Andaman & Nicobar">
+            <div class="state-circle">
+              <img src="assets/state-andaman.jpg" alt="Andaman" />
+            </div>
+            <div class="state-label">Andaman</div>
+          </div>
+
+          <div class="state-item" data-toast="Arunachal Pradesh">
+            <div class="state-circle">
+              <img src="assets/state-arunachal.jpg" alt="Arunachal" />
+            </div>
+            <div class="state-label">Arunachal</div>
+          </div>
+
+          <div class="state-item" data-toast="Bihar">
+            <div class="state-circle">
+              <img src="assets/state-bihar.jpg" alt="Bihar" />
+            </div>
+            <div class="state-label">Bihar</div>
+          </div>
+
+          <div class="state-item" data-toast="Chhattisgarh">
+            <div class="state-circle">
+              <img src="assets/state-chhattisgarh.jpg" alt="Chhattisgarh" />
+            </div>
+            <div class="state-label">Chhattisgarh</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== VIEW: ISSUED DOCUMENTS ==================== -->
+    <main id="view-issued" class="view" aria-label="Issued Documents">
+      <header class="hero-header issued-hero">
+        <div class="brand-bar">
+          <img src="assets/header-brand.jpg" alt="DigiLocker" class="header-brand-img" />
+          <button type="button" class="refresh-btn" aria-label="Refresh issued documents" data-toast="Documents refreshed">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+              <path d="M21 3v6h-6"/>
+            </svg>
+          </button>
+        </div>
+
+        <h1 class="issued-page-title">Issued Documents</h1>
+        <p class="hero-subtitle">
+          DigiLocker 'Issued Documents' are at par with<br />original documents as per IT ACT, 2000
+        </p>
+
+        <div class="header-watermark" aria-hidden="true">
+          <svg viewBox="0 0 120 120" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="5">
+            <rect x="22" y="12" width="76" height="92" rx="10"/>
+            <line x1="38" y1="34" x2="82" y2="34"/>
+            <line x1="38" y1="50" x2="82" y2="50"/>
+            <line x1="38" y1="66" x2="68" y2="66"/>
+          </svg>
+        </div>
+
+        <svg class="hero-wave-svg hero-wave-sm" viewBox="0 0 430 80" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0,74 Q220,76 430,8 L430,80 L0,80 Z" fill="#ffffff" />
+        </svg>
+      </header>
+
+      <section class="section-pad last-section">
+        <h2 class="section-heading">My Issued Document (4)</h2>
+
+        <div class="issued-list">
+          <div class="issued-row-card" data-toast="APAAR ID">
+            <div class="issued-row-logo">
+              <img src="assets/apaar.jpg" alt="Academic Bank of Credits" />
+            </div>
+            <div class="issued-row-body">
+              <div class="issued-row-title">APAAR ID</div>
+              <div class="issued-row-sub">Academic Bank of Credits</div>
+            </div>
+            <button type="button" class="dots-btn" aria-label="Options">⋮</button>
+          </div>
+
+          <div class="issued-row-card clickable" data-open-aadhaar>
+            <div class="issued-row-logo">
+              <img src="assets/aadhaar-logo.jpg" alt="Aadhaar" />
+            </div>
+            <div class="issued-row-body">
+              <div class="issued-row-title">Aadhaar Card</div>
+              <div class="issued-row-sub">Unique Identification Authority of India (UI...</div>
+            </div>
+            <button type="button" class="dots-btn" aria-label="Options">⋮</button>
+          </div>
+
+          <div class="issued-row-card" data-toast="Class X Marksheet">
+            <div class="issued-row-logo">
+              <img src="assets/cisce.jpg" alt="CISCE" />
+            </div>
+            <div class="issued-row-body">
+              <div class="issued-row-title">Class X Marksheet</div>
+              <div class="issued-row-sub">Council for the Indian School Certificate Ex...</div>
+            </div>
+            <button type="button" class="dots-btn" aria-label="Options">⋮</button>
+          </div>
+
+          <div class="issued-row-card" data-toast="Degree Marksheet">
+            <div class="issued-row-logo">
+              <img src="assets/bennett.jpg" alt="Bennett University" />
+            </div>
+            <div class="issued-row-body">
+              <div class="issued-row-title">Degree Marksheet</div>
+              <div class="issued-row-sub">Bennett University, Greater Noida</div>
+            </div>
+            <button type="button" class="dots-btn" aria-label="Options">⋮</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== VIEW: MENU ==================== -->
+    <main id="view-menu" class="view menu-view" aria-label="Menu">
+      <div class="menu-container">
+        <div class="menu-profile-card" data-toast="Profile: Suyash Singh">
+          <img src="assets/avatar.jpg" alt="Suyash Singh" class="menu-avatar" />
+          <div class="menu-profile-info">
+            <div class="menu-profile-name">Suyash Singh</div>
+            <div class="menu-profile-status">
+              <span>Verified</span>
+              <svg viewBox="0 0 20 20" class="verified-shield" fill="#2E9E5B">
+                <path d="M10 1.5l7 2.8v5.2c0 4.6-3 8.4-7 9.5-4-1.1-7-4.9-7-9.5V4.3l7-2.8z"/>
+                <path d="M7.2 10.2l2 2 3.8-4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+          <span class="menu-chevron">›</span>
+        </div>
+
+        <div class="menu-group">
+          <button type="button" class="menu-row" data-toast="Drive">
+            <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="#4224d1" stroke-width="1.7">
+              <rect x="4" y="6" width="16" height="12" rx="2"/>
+              <path d="M4 11h16M9 14.5h2"/>
+            </svg>
+            <span>Drive</span>
+          </button>
+          <button type="button" class="menu-row" data-toast="My Account">
+            <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="#4224d1" stroke-width="1.7">
+              <circle cx="12" cy="8" r="3.5"/>
+              <path d="M5.5 19.5c0-3.2 2.9-5.5 6.5-5.5s6.5 2.3 6.5 5.5" stroke-linecap="round"/>
+            </svg>
+            <span>My Account</span>
+          </button>
+          <button type="button" class="menu-row" data-toast="Nominee">
+            <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="#4224d1" stroke-width="1.7">
+              <circle cx="9.5" cy="8" r="3.2"/>
+              <path d="M4 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5" stroke-linecap="round"/>
+              <path d="M18 8v5M15.5 10.5h5" stroke-linecap="round"/>
+            </svg>
+            <span>Nominee</span>
+          </button>
+          <button type="button" class="menu-row" data-toast="Settings">
+            <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="#4224d1" stroke-width="1.7">
+              <circle cx="9.5" cy="9.5" r="2.5"/>
+              <path d="M9.5 5.2v1.3M9.5 12.5v1.3M5.2 9.5h1.3M12.5 9.5h1.3M6.5 6.5l.9.9M11.6 11.6l.9.9M12.5 6.5l-.9.9M7.4 11.6l-.9.9"/>
+              <circle cx="16.5" cy="15.5" r="2.2"/>
+              <path d="M16.5 11.8v1.1M16.5 18.1v1.1M12.8 15.5h1.1M19.1 15.5h1.1"/>
+            </svg>
+            <span>Settings</span>
+          </button>
+        </div>
+
+        <div class="menu-group">
+          <button type="button" class="menu-row" data-toast="Scan QR">
+            <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="#4224d1" stroke-width="1.7">
+              <rect x="4" y="4" width="6" height="6" rx="1"/>
+              <rect x="14" y="4" width="6" height="6" rx="1"/>
+              <rect x="4" y="14" width="6" height="6" rx="1"/>
+              <path d="M14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z" fill="#4224d1" stroke="none"/>
+            </svg>
+            <span>Scan QR</span>
+          </button>
+          <button type="button" class="menu-row" data-toast="My Activity">
+            <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="#4224d1" stroke-width="1.7">
+              <rect x="4" y="5" width="16" height="12" rx="1.5"/>
+              <path d="M7 11h2.5l1.5-2.5 2 5 1.5-2.5H17" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M5 19.5h14" stroke-linecap="round"/>
+            </svg>
+            <span>My Activity</span>
+          </button>
+        </div>
+
+        <div class="menu-group">
+          <button type="button" class="menu-row" data-toast="Need Help">
+            <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="#4224d1" stroke-width="1.7">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 11v5" stroke-linecap="round"/>
+              <circle cx="12" cy="8" r="0.8" fill="#4224d1" stroke="none"/>
+            </svg>
+            <span>Need Help</span>
+          </button>
+          <button type="button" class="menu-row" data-toast="About">
+            <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="#4224d1" stroke-width="1.7">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 11v5" stroke-linecap="round"/>
+              <circle cx="12" cy="8" r="0.8" fill="#4224d1" stroke="none"/>
+            </svg>
+            <span>About</span>
+          </button>
+        </div>
+
+        <div class="menu-group">
+          <button type="button" class="menu-row" data-toast="Switch Account">
+            <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="#4224d1" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 4h4v4M4 20L20 4M16 20h4v-4M4 4l6 6M14 14l6 6"/>
+            </svg>
+            <span>Switch Account</span>
+          </button>
+          <button type="button" class="menu-row logout-row" data-toast="Logout">
+            <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="#D93025" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 5H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h8"/>
+              <path d="M10 12h10M17 9l3 3-3 3"/>
+            </svg>
+            <span>Logout</span>
+          </button>
+        </div>
+
+        <div class="app-version">APP VERSION : 4.4.5</div>
+      </div>
+    </main>
+
+    <!-- ==================== VIEW: AADHAAR CARD DETAIL ==================== -->
+    <main id="view-aadhaar" class="view aadhaar-view" aria-label="Aadhaar Card">
+      <header class="aadhaar-topbar">
+        <div class="aadhaar-topbar-left">
+          <button type="button" class="back-btn" id="aadhaar-back-btn" aria-label="Back">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 12H5M12 19l-7-7 7-7"/>
+            </svg>
+          </button>
+          <span class="aadhaar-topbar-title">Aadhaar Card</span>
+        </div>
+        <img src="assets/avatar.jpg" alt="Suyash Singh" class="aadhaar-topbar-avatar" />
+      </header>
+
+      <div class="aadhaar-page-body">
+        <section class="aadhaar-card-sheet">
+          <div class="acard-header">
+            <img src="assets/emblem-white.jpg" alt="Government of India" class="acard-emblem-img" />
+            <img src="assets/tricolor-banner.jpg" alt="भारत सरकार GOVERNMENT OF INDIA" class="acard-tricolor-img" />
+            <img src="assets/aadhaar-logo.jpg" alt="AADHAAR" class="acard-aadhaar-img" />
+          </div>
+
+          <div class="acard-profile-row">
+            <img src="assets/avatar.jpg" alt="Suyash Singh" class="acard-photo" />
+            <div class="acard-details">
+              <div class="acard-name">Suyash Singh</div>
+              <div class="acard-dob">2006-05-30</div>
+              <div class="acard-gender">MALE</div>
+              <div class="acard-number">xxxxxxxx9053</div>
+            </div>
+          </div>
+
+          <hr class="acard-dashed-divider" />
+
+          <div class="acard-address-section">
+            <div class="acard-address-label">Address</div>
+            <div class="acard-address-text">
+              S/O Surendra Vikram Singh, T-08, Block 2, Traffic Police Line, Kanpur Cantt., Kanpur Nagar, Kanpur Cantt., Uttar Pradesh, 208004
+            </div>
+          </div>
+
+          <div class="acard-qr-row">
+            <img src="assets/powered-by.jpg" alt="Powered by DigiLocker" class="powered-by-img" />
+
+            <div class="acard-qr-box" id="qr-zoom-trigger">
+              <img src="assets/qr.jpg" alt="Aadhaar QR Code" class="acard-qr-img" />
+              <div class="tap-to-zoom">Tap to Zoom</div>
+            </div>
+          </div>
+
+          <div class="acard-tagline-wrap">
+            <div class="acard-tagline">
+              मेरा <span class="red-text">आधार</span>, मेरी पहचान
+            </div>
+            <div class="acard-right-redbar"></div>
+          </div>
+        </section>
+
+        <section class="did-you-know-box">
+          <div class="dyk-label">Did you know?</div>
+          <p class="dyk-text">
+            Indian Railways and Airports accept Digital Aadhaar through DigiLocker as valid identity proof.
+          </p>
+        </section>
+
+        <div class="share-invite-row" data-toast="Share DigiLocker">
+          <span class="share-invite-link">Tell your friends and family about DigiLocker</span>
+          <svg class="share-invite-icon" viewBox="0 0 24 24" fill="#374151">
+            <circle cx="18" cy="5" r="2.8"/>
+            <circle cx="6" cy="12" r="2.8"/>
+            <circle cx="18" cy="19" r="2.8"/>
+            <line x1="8.5" y1="10.7" x2="15.5" y2="6.3" stroke="#374151" stroke-width="1.8"/>
+            <line x1="8.5" y1="13.3" x2="15.5" y2="17.7" stroke="#374151" stroke-width="1.8"/>
+          </svg>
+        </div>
+      </div>
+
+      <nav class="aadhaar-bottom-bar" aria-label="Document Actions">
+        <button type="button" class="ab-btn" data-toast="View Document">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M6 2h8l5 5v14a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 21V3.5A1.5 1.5 0 0 1 6 2z" fill="#111827"/>
+            <path d="M14 2v5h5" fill="#9CA3AF"/>
+            <path d="M8 17.5h6.5a2.3 2.3 0 0 0 .2-4.6 3.1 3.1 0 0 0-6-.7 2.5 2.5 0 0 0-.7 5.3z" fill="#fff"/>
+          </svg>
+        </button>
+        <button type="button" class="ab-btn" data-toast="Share Document">
+          <svg viewBox="0 0 24 24" fill="#4B5563">
+            <circle cx="18" cy="5" r="2.5"/>
+            <circle cx="6" cy="12" r="2.5"/>
+            <circle cx="18" cy="19" r="2.5"/>
+            <line x1="8.3" y1="10.8" x2="15.7" y2="6.2" stroke="#4B5563" stroke-width="1.8"/>
+            <line x1="8.3" y1="13.2" x2="15.7" y2="17.8" stroke="#4B5563" stroke-width="1.8"/>
+          </svg>
+        </button>
+        <button type="button" class="ab-btn" data-toast="Document Options">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="1.8">
+            <rect x="6" y="6" width="12" height="5" rx="1"/>
+            <rect x="6" y="14" width="12" height="5" rx="1"/>
+          </svg>
+        </button>
+      </nav>
+    </main>
+
+    <!-- ==================== SHARED BOTTOM NAV ==================== -->
+    <nav id="main-bottom-nav" class="bottom-nav" aria-label="Main Navigation">
+      <button type="button" class="nav-item active" data-nav="home">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none">
+          <path d="M6 2h8.5L20 7.5V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="currentColor"/>
+          <path d="M14.5 2v5.5H20" fill="#fff" fill-opacity="0.4"/>
+          <path d="M7.5 18h6.8a2.4 2.4 0 0 0 .2-4.78 3.2 3.2 0 0 0-6.15-.8 2.6 2.6 0 0 0-.85 5.58z" fill="#fff"/>
+          <circle cx="11.2" cy="14.9" r="0.8" fill="currentColor"/>
+          <path d="M10.9 15.5h.6l.2 1.4h-1l.2-1.4z" fill="currentColor"/>
+        </svg>
+        <span>Home</span>
+      </button>
+
+      <button type="button" class="nav-item" data-nav="search">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+        </svg>
+        <span>Search</span>
+      </button>
+
+      <button type="button" class="nav-item" data-nav="issued">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="9.5" r="5.5"/>
+          <circle cx="12" cy="9.5" r="2.8"/>
+          <path d="M9 14.2L7.5 21l4.5-2 4.5 2-1.5-6.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Issued</span>
+      </button>
+
+      <button type="button" class="nav-item" data-nav="menu">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+          <circle cx="12" cy="8" r="3.5"/>
+          <path d="M5.5 20c0-3.2 2.9-5.5 6.5-5.5s6.5 2.3 6.5 5.5" stroke-linecap="round"/>
+        </svg>
+        <span>Menu</span>
+      </button>
+
+      <button type="button" class="umang-nav-btn" data-toast="Opening UMANG">
+        UMANG
+      </button>
+    </nav>
+
+    <!-- QR Zoom Modal -->
+    <div id="qr-modal" class="qr-modal" hidden>
+      <div class="qr-modal-backdrop" id="qr-modal-close"></div>
+      <div class="qr-modal-card">
+        <img src="assets/qr.jpg" alt="Zoomed Aadhaar QR Code" />
+        <p>Aadhaar QR Code</p>
+        <button type="button" class="qr-close-btn" id="qr-close-btn">Close</button>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
