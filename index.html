@@ -597,15 +597,20 @@
             <button type="button" class="upload-trigger-btn" id="aadhaar-upload-btn">Upload Photo</button>
           </div>
 
-          <img id="aadhaar-uploaded-img" class="aadhaar-uploaded-img" alt="Uploaded Aadhaar Card" hidden />
+          <div class="flip-card-inner" id="aadhaar-flip-inner" hidden>
+            <div class="flip-card-face flip-card-front">
+              <img id="aadhaar-uploaded-img" class="aadhaar-uploaded-img" alt="Uploaded Aadhaar Card" />
+              <button type="button" class="qr-tap-hotspot" id="aadhaar-qr-hotspot" aria-label="Tap to Zoom QR"></button>
+            </div>
 
-          <div id="aadhaar-qr-card" class="aadhaar-qr-card" hidden>
-            <div class="qr-card-heading">Verify using Digilocker QR Scanner</div>
-            <img src="assets/qr.jpg" alt="Verify using Digilocker QR Scanner" class="qr-card-img" />
-            <div class="qr-card-howto">
-              <div>How to verify:</div>
-              <div>1.Digilocker App--&gt;Menu--&gt;Scan QR</div>
-              <div>2.This certificate can also be verified by scanning the QR code at https://verify.digilocker.gov.in</div>
+            <div id="aadhaar-qr-card" class="flip-card-face flip-card-back aadhaar-qr-card">
+              <div class="qr-card-heading">Verify using Digilocker QR Scanner</div>
+              <img src="assets/qr.jpg" alt="Verify using Digilocker QR Scanner" class="qr-card-img" />
+              <div class="qr-card-howto">
+                <div>How to verify:</div>
+                <div>1.Digilocker App--&gt;Menu--&gt;Scan QR</div>
+                <div>2.This certificate can also be verified by scanning the QR code at https://verify.digilocker.gov.in</div>
+              </div>
             </div>
           </div>
         </section>
