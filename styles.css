@@ -964,7 +964,7 @@ html, body {
 }
 
 .aadhaar-page-body {
-  padding: 10px 8px;
+  padding: 12px 12px;
 }
 
 .aadhaar-card-sheet {
@@ -976,7 +976,7 @@ html, body {
 
 .aadhaar-upload-card {
   padding: 0;
-  height: 495px;
+  height: 445px;
   overflow: hidden;
   display: flex;
   align-items: center;
