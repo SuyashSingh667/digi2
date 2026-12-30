@@ -553,47 +553,21 @@
       </header>
 
       <div class="aadhaar-page-body">
-        <section class="aadhaar-card-sheet">
-          <div class="acard-header">
-            <img src="assets/emblem-white.jpg" alt="Government of India" class="acard-emblem-img" />
-            <img src="assets/tricolor-banner.jpg" alt="भारत सरकार GOVERNMENT OF INDIA" class="acard-tricolor-img" />
-            <img src="assets/aadhaar-logo.jpg" alt="AADHAAR" class="acard-aadhaar-img" />
+        <section class="aadhaar-card-sheet aadhaar-upload-card" id="aadhaar-card-slot">
+          <input type="file" id="aadhaar-file-input" accept="image/*" hidden />
+
+          <div class="upload-placeholder" id="aadhaar-upload-placeholder">
+            <svg class="upload-icon-svg" viewBox="0 0 48 48" fill="none" stroke="#4123d0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="6" y="10" width="36" height="28" rx="4" />
+              <circle cx="17" cy="20" r="3" />
+              <path d="M42 30l-9-9-11 11-5-5-11 11" />
+            </svg>
+            <div class="upload-title">Upload Aadhaar Photo</div>
+            <p class="upload-sub">Select an image from your device to display here</p>
+            <button type="button" class="upload-trigger-btn" id="aadhaar-upload-btn">Upload Photo</button>
           </div>
 
-          <div class="acard-profile-row">
-            <img src="assets/avatar.jpg" alt="Suyash Singh" class="acard-photo" />
-            <div class="acard-details">
-              <div class="acard-name">Suyash Singh</div>
-              <div class="acard-dob">2006-05-30</div>
-              <div class="acard-gender">MALE</div>
-              <div class="acard-number">xxxxxxxx9053</div>
-            </div>
-          </div>
-
-          <hr class="acard-dashed-divider" />
-
-          <div class="acard-address-section">
-            <div class="acard-address-label">Address</div>
-            <div class="acard-address-text">
-              S/O Surendra Vikram Singh, T-08, Block 2, Traffic Police Line, Kanpur Cantt., Kanpur Nagar, Kanpur Cantt., Uttar Pradesh, 208004
-            </div>
-          </div>
-
-          <div class="acard-qr-row">
-            <img src="assets/powered-by.jpg" alt="Powered by DigiLocker" class="powered-by-img" />
-
-            <div class="acard-qr-box" id="qr-zoom-trigger">
-              <img src="assets/qr.jpg" alt="Aadhaar QR Code" class="acard-qr-img" />
-              <div class="tap-to-zoom">Tap to Zoom</div>
-            </div>
-          </div>
-
-          <div class="acard-tagline-wrap">
-            <div class="acard-tagline">
-              मेरा <span class="red-text">आधार</span>, मेरी पहचान
-            </div>
-            <div class="acard-right-redbar"></div>
-          </div>
+          <img id="aadhaar-uploaded-img" class="aadhaar-uploaded-img" alt="Uploaded Aadhaar Card" hidden />
         </section>
 
         <section class="did-you-know-box">

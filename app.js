@@ -65,9 +65,12 @@
   });
 
   // QR Zoom modal
-  document.getElementById('qr-zoom-trigger').addEventListener('click', () => {
-    qrModal.hidden = false;
-  });
+  const qrZoomTrigger = document.getElementById('qr-zoom-trigger');
+  if (qrZoomTrigger) {
+    qrZoomTrigger.addEventListener('click', () => {
+      qrModal.hidden = false;
+    });
+  }
 
   document.getElementById('qr-modal-close').addEventListener('click', () => {
     qrModal.hidden = true;
@@ -76,6 +79,52 @@
   document.getElementById('qr-close-btn').addEventListener('click', () => {
     qrModal.hidden = true;
   });
+
+  // Aadhaar card photo upload & persistence
+  const fileInput = document.getElementById('aadhaar-file-input');
+  const uploadBtn = document.getElementById('aadhaar-upload-btn');
+  const uploadPlaceholder = document.getElementById('aadhaar-upload-placeholder');
+  const uploadedImg = document.getElementById('aadhaar-uploaded-img');
+  const STORAGE_KEY = 'digilocker_aadhaar_photo';
+
+  function applyUploadedPhoto(dataUrl) {
+    if (!dataUrl || !uploadedImg || !uploadPlaceholder) return;
+    uploadedImg.src = dataUrl;
+    uploadedImg.hidden = false;
+    uploadPlaceholder.style.display = 'none';
+  }
+
+  try {
+    const savedPhoto = localStorage.getItem(STORAGE_KEY);
+    if (savedPhoto) applyUploadedPhoto(savedPhoto);
+  } catch (_) {}
+
+  if (uploadBtn && fileInput) {
+    uploadBtn.addEventListener('click', () => fileInput.click());
+  }
+
+  if (uploadedImg && fileInput) {
+    uploadedImg.addEventListener('click', () => fileInput.click());
+  }
+
+  if (fileInput) {
+    fileInput.addEventListener('change', () => {
+      const file = fileInput.files && fileInput.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const result = e.target && e.target.result;
+        if (typeof result === 'string') {
+          applyUploadedPhoto(result);
+          try {
+            localStorage.setItem(STORAGE_KEY, result);
+          } catch (_) {}
+          showToast('Photo updated');
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+  }
 
   // Toast feedback for interactive items
   document.querySelectorAll('[data-toast]').forEach((el) => {
