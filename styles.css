@@ -1406,3 +1406,320 @@ html, body {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
 }
+
+/* ==================== MY PROFILE VIEW ==================== */
+.profile-view {
+  padding-bottom: 32px;
+  background: #FFFFFF;
+}
+
+.profile-hero {
+  padding-bottom: 92px;
+}
+
+.hero-wave-profile {
+  height: 76px;
+}
+
+.profile-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 4px;
+}
+
+.profile-topbar-title {
+  font-size: 18px;
+  font-weight: 500;
+  color: #FFFFFF;
+}
+
+.profile-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.profile-icon-btn {
+  background: none;
+  border: none;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.profile-icon-btn svg {
+  width: 22px;
+  height: 22px;
+}
+
+.profile-avatar-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: -78px;
+  position: relative;
+  z-index: 3;
+}
+
+.profile-big-avatar {
+  width: 126px;
+  height: 126px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 5px solid #FFFFFF;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
+.profile-identity {
+  text-align: center;
+  padding: 12px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.profile-name {
+  font-size: 21px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.profile-verified-pill {
+  background: #34A853;
+  color: #FFFFFF;
+  border-radius: 16px;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.profile-verified-pill svg {
+  width: 13px;
+  height: 13px;
+}
+
+.vcard-btn {
+  margin-top: 2px;
+  background: #DCF2FD;
+  color: #111827;
+  border: none;
+  border-radius: 24px;
+  padding: 10px 20px;
+  font-size: 15px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.vcard-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.profile-details-card {
+  margin: 0 18px;
+  background: #FFFFFF;
+  border-radius: 14px;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.07);
+  border: 1px solid #F3F4F6;
+  padding: 4px 16px;
+}
+
+.pdetail-row {
+  display: flex;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid #F3F4F6;
+  gap: 10px;
+}
+
+.pdetail-row:last-child {
+  border-bottom: none;
+}
+
+.pdetail-label {
+  width: 78px;
+  flex-shrink: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.pdetail-value {
+  flex: 1;
+  font-size: 15px;
+  color: #111827;
+  word-break: break-word;
+}
+
+.pdetail-email {
+  font-size: 14.5px;
+}
+
+.pdetail-warn {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+}
+
+.pdetail-warn svg {
+  width: 100%;
+  height: 100%;
+}
+
+.pdetail-edit-btn {
+  background: none;
+  border: none;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.pdetail-edit-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.profile-quick-links {
+  padding: 20px 18px 12px;
+}
+
+.quick-links-title {
+  font-size: 15.5px;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 12px;
+}
+
+.quick-links-row {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.quick-links-row::-webkit-scrollbar {
+  display: none;
+}
+
+.quick-link-pill {
+  flex-shrink: 0;
+  background: #FFFFFF;
+  border: 1px solid #9CA3AF;
+  border-radius: 22px;
+  padding: 8px 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #6B7280;
+  cursor: pointer;
+}
+
+.quick-link-pill svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* ==================== MY ACCOUNT (EDIT PROFILE) ==================== */
+.account-view {
+  background: #FAFAFC;
+  padding-bottom: 32px;
+}
+
+.account-edit-body {
+  padding: 20px 18px;
+}
+
+.account-photo-box {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 14px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.account-edit-avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--purple-light);
+}
+
+.account-upload-btn {
+  background: var(--purple-primary);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 22px;
+  padding: 10px 20px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.account-form {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.account-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.account-field span {
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.account-field input {
+  border: 1px solid #D1D5DB;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 14.5px;
+  font-family: inherit;
+  color: #111827;
+}
+
+.account-field input:focus {
+  outline: none;
+  border-color: var(--purple-primary);
+}
+
+.account-save-btn {
+  margin-top: 4px;
+  background: var(--purple-primary);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 22px;
+  padding: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
