@@ -231,17 +231,19 @@
     qrModal.hidden = true;
   });
 
-  // Aadhaar card photo upload & persistence
+  // Aadhaar card photo upload & QR flip persistence
   const fileInput = document.getElementById('aadhaar-file-input');
   const uploadBtn = document.getElementById('aadhaar-upload-btn');
   const uploadPlaceholder = document.getElementById('aadhaar-upload-placeholder');
   const uploadedImg = document.getElementById('aadhaar-uploaded-img');
+  const qrCard = document.getElementById('aadhaar-qr-card');
   const STORAGE_KEY = 'digilocker_aadhaar_photo';
 
   function applyUploadedPhoto(dataUrl) {
     if (!dataUrl || !uploadedImg || !uploadPlaceholder) return;
     uploadedImg.src = dataUrl;
     uploadedImg.hidden = false;
+    if (qrCard) qrCard.hidden = true;
     uploadPlaceholder.style.display = 'none';
   }
 
@@ -254,8 +256,15 @@
     uploadBtn.addEventListener('click', () => fileInput.click());
   }
 
-  if (uploadedImg && fileInput) {
-    uploadedImg.addEventListener('click', () => fileInput.click());
+  if (uploadedImg && qrCard) {
+    uploadedImg.addEventListener('click', () => {
+      uploadedImg.hidden = true;
+      qrCard.hidden = false;
+    });
+    qrCard.addEventListener('click', () => {
+      qrCard.hidden = true;
+      uploadedImg.hidden = false;
+    });
   }
 
   const barUploadBtn = document.getElementById('aadhaar-bar-upload-btn');
