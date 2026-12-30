@@ -125,6 +125,11 @@
     if (mobileEl) mobileEl.textContent = data.mobile;
     if (emailEl) emailEl.textContent = data.email;
 
+    const modalDobEl = document.getElementById('modal-dob');
+    const modalGenderEl = document.getElementById('modal-gender');
+    if (modalDobEl) modalDobEl.textContent = data.dob;
+    if (modalGenderEl) modalGenderEl.textContent = data.gender;
+
     document.getElementById('edit-name').value = data.name;
     document.getElementById('edit-dob').value = data.dob;
     document.getElementById('edit-gender').value = data.gender;
@@ -185,6 +190,28 @@
       } catch (_) {}
       showToast('Profile saved');
       showView('profile');
+    });
+  }
+
+  // Aadhaar top-right avatar identity popup modal
+  const identityModal = document.getElementById('identity-modal');
+  const aadhaarAvatarBtn = document.getElementById('aadhaar-avatar-btn');
+  const identityCloseBtn = document.getElementById('identity-modal-close');
+  const identityBackdrop = document.getElementById('identity-modal-backdrop');
+
+  if (aadhaarAvatarBtn && identityModal) {
+    aadhaarAvatarBtn.addEventListener('click', () => {
+      identityModal.hidden = false;
+    });
+  }
+  if (identityCloseBtn && identityModal) {
+    identityCloseBtn.addEventListener('click', () => {
+      identityModal.hidden = true;
+    });
+  }
+  if (identityBackdrop && identityModal) {
+    identityBackdrop.addEventListener('click', () => {
+      identityModal.hidden = true;
     });
   }
 

@@ -579,7 +579,7 @@
           </button>
           <span class="aadhaar-topbar-title">Aadhaar Card</span>
         </div>
-        <img src="assets/avatar.jpg" alt="Suyash Singh" class="aadhaar-topbar-avatar js-user-avatar" />
+        <img src="assets/avatar.jpg" alt="Suyash Singh" class="aadhaar-topbar-avatar js-user-avatar clickable" id="aadhaar-avatar-btn" />
       </header>
 
       <div class="aadhaar-page-body">
@@ -855,6 +855,24 @@
         UMANG
       </button>
     </nav>
+
+    <!-- Profile Identity Popup Modal (from Aadhaar top-right avatar) -->
+    <div id="identity-modal" class="identity-modal" hidden>
+      <div class="identity-modal-backdrop" id="identity-modal-backdrop"></div>
+      <div class="identity-modal-card">
+        <div class="identity-modal-top">
+          <button type="button" class="identity-close-btn" id="identity-modal-close" aria-label="Close">×</button>
+        </div>
+        <div class="identity-modal-body">
+          <img src="assets/avatar.jpg" alt="Profile" class="identity-modal-avatar js-user-avatar" />
+          <div class="identity-modal-name js-user-name">Suyash Singh</div>
+          <div class="identity-modal-meta">
+            DOB : <span id="modal-dob">30-05-2006</span> | Gender : <span id="modal-gender">Male</span>
+          </div>
+          <img src="assets/powered-by.png" alt="Powered by DigiLocker" class="identity-powered-img" />
+        </div>
+      </div>
+    </div>
 
     <!-- QR Zoom Modal -->
     <div id="qr-modal" class="qr-modal" hidden>
