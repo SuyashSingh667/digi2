@@ -15,16 +15,22 @@
   const qrModal = document.getElementById('qr-modal');
 
   let currentView = 'home';
-  let previousView = 'home';
+  let viewHistory = [];
   let toastTimer = null;
 
-  function showView(name) {
-    if (!views[name]) return;
-    if (name !== 'aadhaar' && name !== 'profile' && name !== 'account') {
-      previousView = name;
-    } else if (name === 'account' && currentView === 'profile') {
-      previousView = 'profile';
+  const TAB_VIEWS = new Set(['home', 'search', 'issued', 'menu']);
+
+  function showView(name, { isBack = false } = {}) {
+    if (!views[name] || name === currentView) return;
+
+    if (!isBack) {
+      if (TAB_VIEWS.has(name)) {
+        viewHistory = [];
+      } else {
+        viewHistory.push(currentView);
+      }
     }
+
     currentView = name;
 
     Object.entries(views).forEach(([key, el]) => {
@@ -35,9 +41,14 @@
       btn.classList.toggle('active', btn.dataset.nav === name);
     });
 
-    const hideNav = name === 'aadhaar' || name === 'profile' || name === 'account';
+    const hideNav = !TAB_VIEWS.has(name);
     bottomNav.classList.toggle('hidden', hideNav);
     window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  function goBack() {
+    const prev = viewHistory.pop() || 'home';
+    showView(prev, { isBack: true });
   }
 
   function showToast(message) {
@@ -65,9 +76,7 @@
   });
 
   // Back button from Aadhaar Card view
-  document.getElementById('aadhaar-back-btn').addEventListener('click', () => {
-    showView(previousView || 'home');
-  });
+  document.getElementById('aadhaar-back-btn').addEventListener('click', goBack);
 
   // Open My Profile from Home avatar or Menu profile card
   const homeAvatarBtn = document.getElementById('home-avatar-btn');
@@ -78,17 +87,13 @@
   if (menuProfileBtn) {
     menuProfileBtn.addEventListener('click', () => showView('profile'));
   }
-  document.getElementById('profile-back-btn').addEventListener('click', () => {
-    showView(previousView || 'home');
-  });
+  document.getElementById('profile-back-btn').addEventListener('click', goBack);
 
   // Open My Account (Edit Profile)
   document.querySelectorAll('[data-open-account]').forEach((el) => {
     el.addEventListener('click', () => showView('account'));
   });
-  document.getElementById('account-back-btn').addEventListener('click', () => {
-    showView(previousView === 'profile' ? 'profile' : 'menu');
-  });
+  document.getElementById('account-back-btn').addEventListener('click', goBack);
 
   // Profile details & avatar persistence
   const PROFILE_KEY = 'digilocker_profile_data';
