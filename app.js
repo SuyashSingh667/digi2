@@ -1,12 +1,4 @@
 (() => {
-  const splash = document.getElementById('splash-screen');
-  if (splash) {
-    setTimeout(() => {
-      splash.classList.add('fade-out');
-      setTimeout(() => splash.remove(), 280);
-    }, 350);
-  }
-
   const views = {
     home: document.getElementById('view-home'),
     search: document.getElementById('view-search'),
