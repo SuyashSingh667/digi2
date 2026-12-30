@@ -65,7 +65,7 @@ html, body {
 .hero-header {
   background: linear-gradient(180deg, #4123d0 0%, #4123d0 65%, #4424d4 100%);
   color: #FFFFFF;
-  padding: calc(2px + env(safe-area-inset-top)) 18px 40px;
+  padding: calc(10px + env(safe-area-inset-top)) 18px 40px;
   position: relative;
   overflow: hidden;
 }
@@ -105,10 +105,30 @@ html, body {
   margin-bottom: 14px;
 }
 
-.header-brand-img {
-  height: 26px;
+.brand-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.emblem-invert {
+  height: 27px;
   width: auto;
-  display: block;
+  filter: invert(1);
+  mix-blend-mode: screen;
+  opacity: 0.9;
+}
+
+.digilocker-logo-white {
+  width: 26px;
+  height: 26px;
+}
+
+.brand-name {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  color: #FFFFFF;
 }
 
 .refresh-btn {
